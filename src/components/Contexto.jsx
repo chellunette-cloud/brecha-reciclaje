@@ -1,4 +1,4 @@
-import { Recycle, Truck, Waves } from 'lucide-react'
+import { Recycle, Trash2, Truck, Waves } from 'lucide-react'
 import fotoBotes from '../assets/botes-el-tunal.jpg'
 import './Contexto.css'
 
@@ -90,6 +90,20 @@ function Contexto() {
               10.600 eran mujeres y el 54 % de las organizaciones estaban
               lideradas por ellas.
             </p>
+            <div className="contexto__cifras">
+              <div className="contexto__cifra">
+                <span className="contexto__cifra-valor">26.519</span>
+                <span className="contexto__cifra-texto">
+                  Recicladores registrados. Personas vinculadas al RURO.
+                </span>
+              </div>
+              <div className="contexto__cifra">
+                <span className="contexto__cifra-valor">10.600+</span>
+                <span className="contexto__cifra-texto">
+                  Mujeres recicladoras registradas en Bogotá.
+                </span>
+              </div>
+            </div>
             <p>
               El Distrito también ha probado rutas selectivas no exclusivas con
               58 organizaciones y una cobertura prevista de 250.000 usuarios,
@@ -110,6 +124,28 @@ function Contexto() {
               vidrio, metal, tetra pack—; en bolsa negra, residuos ordinarios
               como restos de comida, pañales o papel higiénico.
             </p>
+            <div className="contexto__bolsas">
+              <div className="contexto__bolsa contexto__bolsa--blanca">
+                <span className="contexto__bolsa-icono" aria-hidden="true">
+                  <Recycle size={20} />
+                </span>
+                <p className="contexto__bolsa-titulo">Bolsa blanca</p>
+                <p className="contexto__bolsa-texto">
+                  Materiales aprovechables limpios y secos: papel, cartón,
+                  plástico, vidrio, metales y Tetra Pak.
+                </p>
+              </div>
+              <div className="contexto__bolsa contexto__bolsa--negra">
+                <span className="contexto__bolsa-icono" aria-hidden="true">
+                  <Trash2 size={20} />
+                </span>
+                <p className="contexto__bolsa-titulo">Bolsa negra</p>
+                <p className="contexto__bolsa-texto">
+                  Residuos no aprovechables: restos de comida, pañales y papel
+                  higiénico.
+                </p>
+              </div>
+            </div>
           </div>
           <p className="contexto__practica-nota">
             Guía publicada por la Alcaldía de Bogotá en una pieza divulgativa
