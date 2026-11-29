@@ -1,4 +1,14 @@
-import { ArrowRight, Home, Info, Route, Users } from 'lucide-react'
+import {
+  ArrowRight,
+  Factory,
+  Home,
+  Info,
+  Layers,
+  Recycle,
+  Route,
+  Truck,
+  Users,
+} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './BrechaReciclaje.css'
 
@@ -29,6 +39,14 @@ const FACTORES = [
   },
 ]
 
+const PASOS = [
+  { etiqueta: 'En casa', icono: Home },
+  { etiqueta: 'Bolsa blanca', icono: Recycle },
+  { etiqueta: 'Recolección selectiva', icono: Truck },
+  { etiqueta: 'Clasificación', icono: Layers },
+  { etiqueta: 'Cadena productiva', icono: Factory },
+]
+
 function BrechaReciclaje() {
   return (
     <section
@@ -41,7 +59,8 @@ function BrechaReciclaje() {
           <p className="brecha__etiqueta">02 · El problema central</p>
           <div className="brecha__titulo-grid">
             <h2 id="brecha-titulo" className="brecha__titulo">
-              La brecha no es un solo eslabón roto.
+              <span className="brecha__titulo-linea">La brecha no es</span>{' '}
+              <span className="brecha__titulo-enfasis">un solo eslabón roto.</span>
             </h2>
             <p className="brecha__definition">
               Llamamos <strong>brecha de reciclaje</strong> a la distancia entre
@@ -52,8 +71,16 @@ function BrechaReciclaje() {
         </header>
 
         <div className="brecha__potencial">
-          <span className="brecha__potencial-cifra">70 %</span>
-          <div>
+          <div className="brecha__potencial-principal">
+            <div className="brecha__potencial-composicion">
+              <p className="brecha__potencial-rubro">POTENCIAL DE APROVECHAMIENTO</p>
+              <span className="brecha__potencial-cifra">
+                <span className="brecha__potencial-numero">70</span>{' '}
+                <span className="brecha__potencial-porcentaje">%</span>
+              </span>
+            </div>
+          </div>
+          <div className="brecha__potencial-texto">
             <p className="brecha__potencial-titulo">Un potencial, no una cifra de recuperación actual</p>
             <p>
               Un artículo del Portal Bogotá con información de la UAESP (3 de
@@ -68,11 +95,20 @@ function BrechaReciclaje() {
         <div className="brecha__cadena" aria-label="Etapas de la cadena de aprovechamiento">
           <p className="brecha__cadena-titulo">La cadena que debería cerrarse</p>
           <ol className="brecha__pasos">
-            <li>En casa</li>
-            <li>Bolsa blanca</li>
-            <li>Recolección selectiva</li>
-            <li>Clasificación</li>
-            <li>Cadena productiva</li>
+            {PASOS.map((paso, indice) => {
+              const Icono = paso.icono
+              return (
+                <li key={paso.etiqueta}>
+                  <span className="brecha__paso-numero" aria-hidden="true">
+                    {String(indice + 1).padStart(2, '0')}
+                  </span>
+                  <span className="brecha__paso-icono" aria-hidden="true">
+                    <Icono size={22} />
+                  </span>
+                  <span className="brecha__paso-texto">{paso.etiqueta}</span>
+                </li>
+              )
+            })}
           </ol>
           <p className="brecha__cadena-nota">
             <span aria-hidden="true">↳</span> Cuando el material se mezcla o no
@@ -101,7 +137,9 @@ function BrechaReciclaje() {
                   <span className="brecha__tarjeta-indice">
                     {String(indice + 1).padStart(2, '0')}
                   </span>
-                  <Icono size={24} aria-hidden="true" />
+                  <span className="brecha__tarjeta-icono" aria-hidden="true">
+                    <Icono size={24} />
+                  </span>
                   <h4>{factor.titulo}</h4>
                   <p>{factor.texto}</p>
                 </article>
