@@ -1,19 +1,140 @@
+import { ArrowRight, Home, Info, Route, Users } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import './BrechaReciclaje.css'
+
+const FACTORES = [
+  {
+    icono: Home,
+    titulo: 'Separación en la fuente',
+    texto:
+      'Cuando papel, plástico o vidrio se mezclan con restos orgánicos, el material pierde calidad y su recuperación se complica desde el primer contenedor.',
+  },
+  {
+    icono: Info,
+    titulo: 'Información disponible',
+    texto:
+      'Saber qué material va en cada bolsa, entregarlo limpio y seco y conocer las rutas de recolección no es automático: requiere enseñanza sostenida y señales claras.',
+  },
+  {
+    icono: Route,
+    titulo: 'Infraestructura y rutas',
+    texto:
+      'La UAESP ha impulsado rutas selectivas no exclusivas, estaciones de clasificación y aprovechamiento (ECA) y centros de tratamiento (CTAS). Su cobertura determina cuánto material se puede recuperar.',
+  },
+  {
+    icono: Users,
+    titulo: 'Participación ciudadana',
+    texto:
+      'El trabajo de los recicladores de oficio sostiene la recuperación diaria. Separar en casa, entregar el material y apoyar las rutas selectivas es parte del mismo sistema.',
+  },
+]
+
 function BrechaReciclaje() {
   return (
     <section
       id="brecha-reciclaje"
-      className="seccion seccion-placeholder"
-      aria-labelledby="titulo-brecha"
+      className="seccion brecha"
+      aria-labelledby="brecha-titulo"
     >
       <div className="seccion__contenido">
-        <span className="seccion-placeholder__etiqueta">Sección en desarrollo</span>
-        <h2 id="titulo-brecha" className="seccion-placeholder__titulo">
-          La brecha del reciclaje
-        </h2>
-        <p className="seccion-placeholder__nota">
-          Qué significa la brecha de reciclaje y sus factores. Pendiente de
-          desarrollar por la Integrante 1.
-        </p>
+        <header className="brecha__cabecera">
+          <p className="brecha__etiqueta">02 · El problema central</p>
+          <div className="brecha__titulo-grid">
+            <h2 id="brecha-titulo" className="brecha__titulo">
+              La brecha no es un solo eslabón roto.
+            </h2>
+            <p className="brecha__definition">
+              Llamamos <strong>brecha de reciclaje</strong> a la distancia entre
+              lo que técnicamente podría aprovecharse y lo que realmente se
+              separa, se recupera y vuelve a una cadena productiva.
+            </p>
+          </div>
+        </header>
+
+        <div className="brecha__potencial">
+          <span className="brecha__potencial-cifra">70 %</span>
+          <div>
+            <p className="brecha__potencial-titulo">Un potencial, no una cifra de recuperación actual</p>
+            <p>
+              Un artículo del Portal Bogotá con información de la UAESP (3 de
+              junio de 2026) señala que hasta el 70 % de los residuos podría
+              aprovecharse si se separaran correctamente desde los hogares. Se
+              trata de una estimación del potencial, no de lo que hoy se está
+              recuperando.
+            </p>
+          </div>
+        </div>
+
+        <div className="brecha__cadena" aria-label="Etapas de la cadena de aprovechamiento">
+          <p className="brecha__cadena-titulo">La cadena que debería cerrarse</p>
+          <ol className="brecha__pasos">
+            <li>En casa</li>
+            <li>Bolsa blanca</li>
+            <li>Recolección selectiva</li>
+            <li>Clasificación</li>
+            <li>Cadena productiva</li>
+          </ol>
+          <p className="brecha__cadena-nota">
+            <span aria-hidden="true">↳</span> Cuando el material se mezcla o no
+            encuentra una ruta de recolección, sale de la cadena antes de
+            llegar a su reincorporación productiva.
+          </p>
+        </div>
+
+        <div className="brecha__factores">
+          <div className="brecha__factores-cabecera">
+            <p className="brecha__etiqueta">Por qué ocurre</p>
+            <h3>Cuatro factores que se refuerzan entre sí</h3>
+            <p>
+              La brecha no se explica solo por «falta de conciencia». También
+              depende de cómo esté organizada la separación, la información, la
+              infraestructura y la participación de quienes recuperen el
+              material.
+            </p>
+          </div>
+
+          <div className="brecha__tarjetas">
+            {FACTORES.map((factor, indice) => {
+              const Icono = factor.icono
+              return (
+                <article className="brecha__tarjeta" key={factor.titulo}>
+                  <span className="brecha__tarjeta-indice">
+                    {String(indice + 1).padStart(2, '0')}
+                  </span>
+                  <Icono size={24} aria-hidden="true" />
+                  <h4>{factor.titulo}</h4>
+                  <p>{factor.texto}</p>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+
+        <aside className="brecha__cierre">
+          <p>
+            Reducir la brecha exige actuar en varios frentes a la vez: separar
+            mejor en casa, hacer visible el trabajo de los recicladores y
+            fortalecer las rutas que devuelven el material al ciclo productivo.
+          </p>
+          <Link to="/aprende-a-reciclar">
+            Cómo separar correctamente <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </aside>
+
+        <footer className="brecha__fuentes">
+          <p className="brecha__etiqueta">Fuentes consultadas</p>
+          <ul>
+            <li>
+              <a href="https://bogota.gov.co/mi-ciudad/habitat/bogota-avanza-en-el-reciclaje-de-miles-de-toneladas-de-residuos" target="_blank" rel="noopener noreferrer">Portal Bogotá — Miles de toneladas ya no llegan a Doña Juana gracias al reciclaje</a> (junio de 2026; información de la UAESP).
+            </li>
+            <li>
+              <a href="https://www.uaesp.gov.co/noticias/dia-mundial-del-reciclaje-bogota-se-transforma-gracias-quienes-separan-reciclan-y-cuidan" target="_blank" rel="noopener noreferrer">UAESP — Día Mundial del Reciclaje</a> (mayo de 2025).
+            </li>
+            <li>
+              <a href="https://www.uaesp.gov.co/sites/default/files/20210420_Modelo_de_aprovechamiento.pdf" target="_blank" rel="noopener noreferrer">UAESP — Modelo de aprovechamiento</a> (marco del Decreto 596 de 2016).
+            </li>
+          </ul>
+        </footer>
       </div>
     </section>
   )

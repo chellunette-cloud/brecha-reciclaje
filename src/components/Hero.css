@@ -1,0 +1,294 @@
+/* Hero — portada editorial de RE·CICLA */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block-start: clamp(6rem, 10vw, 9rem);
+  background-color: var(--marfil);
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.hero__texto,
+.hero__figura {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--verde-bosque);
+  overflow-wrap: anywhere;
+}
+
+.hero__eyebrow span {
+  flex: none;
+  width: 26px;
+  height: 2px;
+  background-color: var(--terracota);
+}
+
+.hero__identidad {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--verde-bosque);
+}
+
+.hero__titulo,
+.hero__frase,
+.hero__intro,
+.hero__cifras dt,
+.hero__cifras dd,
+.hero__nota-datos,
+.hero__figura figcaption {
+  overflow-wrap: anywhere;
+}
+
+.hero__titulo {
+  max-width: 15ch;
+  font-size: clamp(2.6rem, 5.4vw, 5.1rem);
+  letter-spacing: -0.02em;
+  color: var(--verde-bosque);
+}
+
+.hero__titulo em {
+  color: var(--terracota);
+  font-style: italic;
+}
+
+.hero__frase {
+  margin: 1.5rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: var(--verde-bosque);
+}
+
+.hero__intro {
+  max-width: 56ch;
+  margin: 1.6rem 0 0;
+  color: var(--color-texto-suave);
+  font-size: 1rem;
+}
+
+.hero__intro strong {
+  color: var(--verde-bosque);
+  font-weight: 700;
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem;
+  margin-block: 2rem 2.6rem;
+}
+
+.hero__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: 100%;
+  padding: 0.95rem 1.5rem;
+  border-radius: var(--radio-redondo);
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  font-size: 0.94rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.hero__boton:hover {
+  background-color: var(--terracota);
+  transform: translateY(-2px);
+}
+
+.hero__enlace-simple {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--verde-bosque);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration-color: var(--mostaza);
+  text-underline-offset: 5px;
+}
+
+.hero__enlace-simple:hover {
+  color: var(--terracota);
+}
+
+.hero__cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin: 0;
+  padding-block-start: 1.6rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.18);
+}
+
+.hero__cifras > div {
+  min-width: 0;
+}
+
+.hero__cifras dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  max-width: 24ch;
+}
+
+.hero__cifras dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1;
+  color: var(--verde-bosque);
+}
+
+.hero__cifras dd span {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--mostaza);
+}
+
+.hero__nota-datos {
+  margin: 1rem 0 0;
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+}
+
+.hero__figura {
+  position: relative;
+  margin: 0;
+}
+
+.hero__foto-marco {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  border-radius: 6px 120px 6px 6px;
+  overflow: hidden;
+  background-color: var(--beige-arena);
+  box-shadow: var(--sombra-suave);
+}
+
+.hero__foto-marco img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 11;
+  object-fit: cover;
+  object-position: center;
+  max-width: 100%;
+}
+
+.hero__sello {
+  position: absolute;
+  inset-block-start: -1rem;
+  inset-inline-end: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hero__figura figcaption {
+  margin-block-start: 0.9rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--terracota);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+.hero__figcaption-titulo {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--verde-bosque);
+}
+
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* En pantallas apiladas la fotografía va primero para que no quede fuera de vista */
+  .hero__figura {
+    order: -1;
+  }
+
+  .hero__titulo {
+    max-width: 22ch;
+  }
+
+  .hero__foto-marco img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hero__acciones {
+    margin-block: 1.6rem 2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding-block-start: 5.5rem;
+  }
+
+  .hero__eyebrow {
+    margin-block-end: 1.5rem;
+    font-size: 0.65rem;
+  }
+
+  .hero__acciones {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero__cifras {
+    gap: 1.5rem;
+  }
+
+  .hero__foto-marco {
+    border-radius: 6px 70px 6px 6px;
+  }
+
+  .hero__foto-marco img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero__sello {
+    width: 62px;
+    height: 62px;
+    font-size: 0.65rem;
+  }
+}

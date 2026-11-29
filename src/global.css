@@ -44,10 +44,16 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  max-width: 100%;
+  /* Protección adicional: las causas reales se corrigen en los componentes */
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  overflow-wrap: anywhere;
   font-family: var(--font-sans);
   background-color: var(--color-fondo);
   color: var(--color-texto);
@@ -72,6 +78,7 @@ p {
 
 img {
   max-width: 100%;
+  height: auto;
   display: block;
 }
 
@@ -95,6 +102,8 @@ button {
 }
 
 .seccion__contenido {
+  width: 100%;
+  min-width: 0;
   max-width: var(--ancho-maximo);
   margin-inline: auto;
 }
