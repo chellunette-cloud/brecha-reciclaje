@@ -1,0 +1,203 @@
+/* Navbar — drawer lateral y navegación entre páginas independientes */
+
+.navbar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
+  background-color: rgba(247, 244, 236, 0.92);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid rgba(35, 72, 60, 0.12);
+}
+
+.navbar__boton-marca {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  letter-spacing: 0.04em;
+  color: var(--verde-bosque);
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.navbar__boton-marca:hover {
+  color: var(--terracota);
+}
+
+.navbar__boton-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(35, 72, 60, 0.25);
+  border-radius: var(--radio-redondo);
+  background-color: var(--marfil);
+  color: var(--verde-bosque);
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.navbar__boton-menu:hover {
+  background-color: var(--beige-arena);
+  transform: scale(1.05);
+}
+
+/* Fondo semitransparente detrás del drawer */
+.navbar__velo {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  border: 0;
+  padding: 0;
+  background-color: rgba(35, 72, 60, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transition: opacity 0.35s ease;
+}
+
+.navbar__velo--visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer lateral: altura completa, entra desde la izquierda */
+.navbar__panel {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 120;
+  width: min(340px, 88vw);
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--beige-arena);
+  color: var(--verde-bosque);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  box-shadow: var(--sombra-suave);
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.35s;
+}
+
+.navbar__panel--abierto {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
+
+.navbar__panel-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.navbar__panel-titulo {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--verde-bosque);
+}
+
+.navbar__boton-cerrar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(35, 72, 60, 0.35);
+  border-radius: var(--radio-redondo);
+  background-color: transparent;
+  color: var(--verde-bosque);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar__boton-cerrar:hover {
+  background-color: var(--terracota);
+  color: var(--marfil);
+}
+
+.navbar__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.navbar__enlace {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-inline-start: 3px solid transparent;
+  border-radius: 10px;
+  color: var(--verde-bosque);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.navbar__enlace:hover {
+  background-color: rgba(169, 185, 160, 0.4);
+}
+
+.navbar__enlace--activo {
+  background-color: var(--verde-salvia);
+  border-inline-start-color: var(--terracota);
+  font-weight: 700;
+}
+
+.navbar__indice {
+  flex: none;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+  color: var(--mostaza);
+}
+
+.navbar__frase {
+  margin: auto 0 0;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.2);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--verde-bosque);
+}
+
+.navbar__frase::before {
+  content: '—';
+  color: var(--terracota);
+  margin-inline-end: 0.4rem;
+}
+
+@media (max-width: 480px) {
+  .navbar__panel {
+    width: min(340px, 92vw);
+  }
+
+  .navbar__enlace {
+    font-size: 0.95rem;
+  }
+}
