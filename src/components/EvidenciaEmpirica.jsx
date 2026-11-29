@@ -1,4 +1,4 @@
-import { ExternalLink, Info } from 'lucide-react'
+import { ExternalLink, Home, IdCard, Info, Users } from 'lucide-react'
 import './EvidenciaEmpirica.css'
 
 function EvidenciaEmpirica() {
@@ -12,7 +12,9 @@ function EvidenciaEmpirica() {
         <header className="evidencia__cabecera">
           <p className="evidencia__etiqueta">03 · Evidencia empírica</p>
           <h2 id="evidencia-titulo" className="evidencia__titulo">
-            Los números detrás de la brecha.
+            <span className="evidencia__titulo-linea">Los números</span>{' '}
+            <span className="evidencia__titulo-linea">detrás de</span>{' '}
+            <span className="evidencia__titulo-enfasis">la brecha.</span>
           </h2>
           <p className="evidencia__lede">
             Las cifras oficiales permiten dimensionar el problema, pero no todas
@@ -67,7 +69,10 @@ function EvidenciaEmpirica() {
         <div className="evidencia__diario">
           <div className="evidencia__diario-texto">
             <p className="evidencia__etiqueta">Primer trimestre de 2026</p>
-            <h3>6.769 toneladas al día</h3>
+            <h3>
+              <span className="evidencia__diario-numero">6.769</span>{' '}
+              <span className="evidencia__diario-unidad">toneladas al día</span>
+            </h3>
             <p>
               En 90 días ingresaron al relleno sanitario{' '}
               <strong>608.100 toneladas</strong> entre servicio ordinario y
@@ -144,17 +149,26 @@ function EvidenciaEmpirica() {
         </aside>
 
         <div className="evidencia__sociales">
-          <div>
+          <div className="evidencia__social evidencia__social--registro">
+            <span className="evidencia__social-icono">
+              <Users size={20} aria-hidden="true" />
+            </span>
             <p className="evidencia__etiqueta">Recicladores de oficio</p>
             <p className="evidencia__cifra-grande">26.519</p>
             <p>Personas inscritas en el RURO en mayo de 2025.</p>
           </div>
-          <div>
+          <div className="evidencia__social evidencia__social--mujeres">
+            <span className="evidencia__social-icono">
+              <IdCard size={20} aria-hidden="true" />
+            </span>
             <p className="evidencia__etiqueta">Mujeres en el registro</p>
             <p className="evidencia__cifra-grande">+10.600</p>
             <p>El 54 % de las organizaciones eran lideradas por mujeres.</p>
           </div>
-          <div>
+          <div className="evidencia__social evidencia__social--habitos">
+            <span className="evidencia__social-icono">
+              <Home size={20} aria-hidden="true" />
+            </span>
             <p className="evidencia__etiqueta">Hábitos declarados</p>
             <p className="evidencia__cifra-grande">62 %</p>
             <p>
