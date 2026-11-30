@@ -1,0 +1,756 @@
+/* Doña Juana — sección editorial sobre el destino final de los residuos */
+
+.dona {
+  background-color: var(--marfil);
+  border-block-start: 4px solid var(--mostaza);
+  overflow: hidden;
+}
+
+.dona__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  color: var(--verde-bosque);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dona__etiqueta span {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--terracota);
+}
+
+.dona__etiqueta--clara {
+  color: var(--beige-arena);
+}
+
+.dona__etiqueta--clara span {
+  background-color: var(--mostaza);
+}
+
+.dona__titulo {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.35rem, 5.4vw, 4.4rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--verde-bosque);
+}
+
+.dona__titulo em,
+.dona__titulo-seccion em {
+  color: var(--verde-bosque);
+  font-style: italic;
+  text-decoration: underline;
+  text-decoration-color: var(--terracota);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.12em;
+}
+
+.dona__titulo-seccion {
+  margin: 0 0 1rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.7rem);
+  line-height: 1.12;
+  color: var(--verde-bosque);
+}
+
+.dona a {
+  text-decoration-color: var(--mostaza);
+  text-underline-offset: 3px;
+}
+
+/* ---------- A. Introducción ---------- */
+
+.dona__cabecera {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.dona__lede {
+  max-width: 54ch;
+  font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+  line-height: 1.72;
+  color: var(--color-texto-suave);
+}
+
+.dona__entradilla {
+  max-width: 46ch;
+  margin-block-start: 1.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--mostaza);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--verde-bosque);
+}
+
+.dona__figura-principal {
+  margin: 0;
+}
+
+.dona__foto-principal {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radio-suave) 90px var(--radio-suave) var(--radio-suave);
+  box-shadow: var(--sombra-suave);
+  background-color: var(--beige-arena);
+}
+
+.dona__foto-principal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(35, 72, 60, 0.6));
+  pointer-events: none;
+}
+
+.dona__foto-principal img {
+  width: 100%;
+  aspect-ratio: 4 / 3.35;
+  object-fit: cover;
+  object-position: 55% center;
+  transition: transform 0.8s ease;
+}
+
+.dona__foto-principal:hover img {
+  transform: scale(1.035);
+}
+
+.dona__sello {
+  position: absolute;
+  inset-block-end: 1.1rem;
+  inset-inline-start: 1.1rem;
+  z-index: 1;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radio-redondo);
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dona__figura-principal figcaption,
+.dona__figura-detalle figcaption,
+.dona__diagrama figcaption {
+  margin-block-start: 0.75rem;
+  color: var(--color-texto-suave);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* ---------- B. Ubicación ---------- */
+
+.dona__ubicacion {
+  margin-block: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(1.6rem, 3.5vw, 2.8rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(120px, 0.42fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+  background-color: var(--beige-arena);
+  border-block-start: 4px solid var(--verde-bosque);
+  border-radius: 0 0 var(--radio-suave) var(--radio-suave);
+}
+
+.dona__ubicacion-intro p {
+  max-width: 46ch;
+  color: var(--color-texto-suave);
+}
+
+.dona__fuente-corta {
+  margin-block-start: 1rem !important;
+  font-size: 0.78rem !important;
+}
+
+.dona__datos-lugar {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 1.75rem;
+}
+
+.dona__dato-lugar {
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid var(--verde-salvia);
+}
+
+.dona__dato-lugar dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--verde-bosque);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dona__dato-lugar dd {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--verde-bosque);
+}
+
+.dona__figura-detalle {
+  margin: 0;
+}
+
+.dona__figura-detalle img {
+  width: 100%;
+  min-height: 230px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 72% center;
+  border-radius: 12px 12px 60px 12px;
+  filter: saturate(0.9);
+}
+
+.dona__figura-detalle figcaption {
+  font-size: 0.72rem;
+}
+
+/* ---------- C. Anatomía del relleno ---------- */
+
+.dona__anatomia {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.dona__anatomia-texto > p {
+  max-width: 52ch;
+  color: var(--color-texto-suave);
+}
+
+.dona__sistemas {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.dona__sistemas li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-texto-suave);
+}
+
+.dona__sistemas strong {
+  color: var(--verde-bosque);
+}
+
+.dona__icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--verde-bosque);
+}
+
+.dona__icono--lixiviados {
+  background-color: var(--verde-salvia);
+}
+
+.dona__icono--gas {
+  background-color: var(--mostaza);
+}
+
+.dona__icono--celda {
+  background-color: var(--terracota);
+}
+
+.dona__diagrama {
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: var(--radio-suave);
+  background-color: rgba(169, 185, 160, 0.22);
+  box-shadow: var(--sombra-suave);
+}
+
+.dona__diagrama-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dona__svg-cielo {
+  fill: var(--verde-bosque);
+}
+
+.dona__svg-tierra {
+  fill: var(--verde-salvia);
+}
+
+.dona__svg-cobertura {
+  fill: var(--mostaza);
+}
+
+.dona__svg-residuos {
+  fill: var(--beige-arena);
+}
+
+.dona__svg-base {
+  fill: var(--terracota);
+}
+
+.dona__svg-lineas path {
+  fill: none;
+  stroke: rgba(35, 72, 60, 0.35);
+  stroke-width: 3;
+  stroke-dasharray: 6 8;
+}
+
+.dona__svg-chimenea rect {
+  fill: var(--terracota);
+}
+
+.dona__svg-chimenea circle {
+  fill: var(--mostaza);
+}
+
+.dona__svg-chimenea path,
+.dona__svg-filtro path {
+  fill: none;
+  stroke: var(--marfil);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.dona__svg-etiquetas path {
+  fill: none;
+  stroke: var(--mostaza);
+  stroke-width: 1.5;
+}
+
+.dona__svg-etiquetas text {
+  fill: var(--marfil);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- D. De la brecha al relleno ---------- */
+
+.dona__brecha {
+  margin-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 3.25rem);
+  border-block: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.dona__brecha-cabecera {
+  max-width: 60ch;
+}
+
+.dona__brecha-cuerpo {
+  margin-block-start: 2.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.dona__brecha-texto > p {
+  color: var(--color-texto-suave);
+}
+
+.dona__brecha-texto strong {
+  color: var(--verde-bosque);
+}
+
+.dona__barras {
+  margin: 0;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  border-radius: var(--radio-suave);
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  box-shadow: var(--sombra-suave);
+}
+
+.dona__barras-titulo {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--marfil);
+}
+
+.dona__barra {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.6fr) minmax(0, 1.8fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  margin-block-end: 1.15rem;
+  font-size: 0.82rem;
+}
+
+.dona__barra-etiqueta {
+  color: var(--beige-arena);
+}
+
+.dona__barra-linea {
+  position: relative;
+  display: block;
+  height: 14px;
+  border-radius: var(--radio-redondo);
+  background-color: rgba(247, 244, 236, 0.16);
+  overflow: hidden;
+}
+
+.dona__barra-linea::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ancho);
+  border-radius: inherit;
+}
+
+.dona__barra--ordinario {
+  --ancho: 83.9%;
+}
+
+.dona__barra--criticos {
+  --ancho: 16.1%;
+}
+
+.dona__barra--ordinario .dona__barra-linea::after {
+  background-color: var(--mostaza);
+}
+
+.dona__barra--criticos .dona__barra-linea::after {
+  background-color: var(--terracota);
+}
+
+.dona__barra-valor {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dona__barras-nota {
+  margin: 1.5rem 0 0;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid rgba(247, 244, 236, 0.25);
+  color: var(--beige-arena);
+  font-size: 0.76rem;
+  line-height: 1.55;
+}
+
+.dona__cita {
+  margin: 2.5rem 0 0;
+  padding: 0.4rem 0 0.4rem 1.4rem;
+  border-inline-start: 4px solid var(--terracota);
+}
+
+.dona__cita p {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.dona__cita cite {
+  color: var(--color-texto-suave);
+  font-size: 0.78rem;
+  font-style: normal;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Indicadores ---------- */
+
+.dona__indicadores-cabecera {
+  max-width: 62ch;
+}
+
+.dona__indicadores-cabecera > p:last-child {
+  color: var(--color-texto-suave);
+}
+
+.dona__indicadores-grid {
+  margin-block-start: 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dona__indicador {
+  display: flex;
+  flex-direction: column;
+  min-height: 230px;
+  padding: 1.5rem;
+  border: 1px solid rgba(35, 72, 60, 0.16);
+  border-radius: var(--radio-suave);
+  background-color: var(--beige-arena);
+}
+
+.dona__indicador--destacado {
+  grid-column: span 2;
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  border-color: var(--verde-bosque);
+}
+
+.dona__indicador-valor {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  line-height: 1;
+  color: var(--verde-bosque);
+}
+
+.dona__indicador--destacado .dona__indicador-valor {
+  color: var(--mostaza);
+}
+
+.dona__indicador-unidad {
+  margin-block-start: 0.35rem;
+  color: var(--verde-bosque);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.dona__indicador--destacado .dona__indicador-unidad {
+  color: var(--beige-arena);
+}
+
+.dona__indicador h3 {
+  margin: 1.15rem 0 0.4rem;
+  font-size: 1.08rem;
+}
+
+.dona__indicador p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.dona__indicador-fuente {
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid currentColor;
+  color: var(--color-texto-suave);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dona__indicador--destacado .dona__indicador-fuente {
+  color: var(--beige-arena);
+}
+
+.dona__indicadores-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 70ch;
+  margin-block: 1.5rem 0;
+  color: var(--color-texto-suave);
+  font-size: 0.85rem;
+}
+
+.dona__indicadores-nota svg {
+  flex: none;
+  margin-block-start: 0.2rem;
+  color: var(--terracota);
+}
+
+/* ---------- E. Cierre ---------- */
+
+.dona__transicion {
+  margin-block-start: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: end;
+  border-radius: var(--radio-suave) 100px var(--radio-suave) var(--radio-suave);
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+}
+
+.dona__transicion h2 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.7rem);
+  line-height: 1.1;
+}
+
+.dona__transicion h2 em {
+  color: var(--mostaza);
+  font-style: italic;
+}
+
+.dona__transicion p:not(.dona__etiqueta) {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--beige-arena);
+}
+
+.dona__enlace-siguiente {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: var(--radio-redondo);
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.dona__enlace-siguiente:hover {
+  background-color: var(--terracota);
+  color: var(--marfil);
+  transform: translateY(-2px);
+}
+
+/* ---------- Fuentes ---------- */
+
+.dona__fuentes {
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.dona__fuentes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dona__fuentes li {
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.dona__fuentes li span {
+  display: inline;
+}
+
+.dona__fuentes svg {
+  vertical-align: -2px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .dona__ubicacion {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .dona__figura-detalle {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .dona__figura-detalle img {
+    min-height: 130px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .dona__indicadores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .dona__cabecera,
+  .dona__anatomia,
+  .dona__brecha-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dona__cabecera {
+    gap: 2.5rem;
+  }
+
+  .dona__foto-principal img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dona__transicion {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .dona__enlace-siguiente {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .dona__ubicacion {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 0 0 48px 0;
+  }
+
+  .dona__datos-lugar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dona__figura-detalle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dona__figura-detalle img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .dona__indicadores-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dona__indicador--destacado {
+    grid-column: span 1;
+  }
+
+  .dona__barra {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .dona__barra-linea {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 420px) {
+  .dona__sello {
+    inset-block-end: 0.75rem;
+    inset-inline-start: 0.75rem;
+    font-size: 0.6rem;
+  }
+
+  .dona__indicador {
+    min-height: 0;
+  }
+}
