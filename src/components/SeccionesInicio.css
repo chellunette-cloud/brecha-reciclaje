@@ -1,0 +1,515 @@
+/* Ampliación editorial de la portada RE·CICLA (Hero + tres secciones) */
+
+/* Etiquetas compartidas ------------------------------------------------ */
+.portada-etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--verde-bosque);
+  overflow-wrap: anywhere;
+}
+
+.portada-etiqueta > span {
+  flex: none;
+  width: 26px;
+  height: 2px;
+  background-color: var(--terracota);
+}
+
+.portada-etiqueta--clara {
+  color: var(--marfil);
+}
+
+.portada-etiqueta--clara > span {
+  background-color: var(--mostaza);
+}
+
+/* 01 — Una ciudad que produce residuos -------------------------------- */
+.portada-ciudad {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--beige-arena);
+}
+
+.portada-ciudad__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.portada-ciudad__texto,
+.portada-ciudad__figura {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portada-ciudad__titulo,
+.portada-ciudad__lede,
+.portada-ciudad__cuerpo,
+.portada-ciudad__nota,
+.portada-ciudad__figura figcaption {
+  overflow-wrap: anywhere;
+}
+
+.portada-ciudad__titulo {
+  max-width: 14ch;
+  font-size: clamp(2.4rem, 4.8vw, 4.25rem);
+  color: var(--verde-bosque);
+}
+
+.portada-ciudad__titulo em {
+  color: var(--terracota);
+  font-style: italic;
+}
+
+.portada-ciudad__lede {
+  max-width: 42ch;
+  margin: 1.6rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  color: var(--verde-bosque);
+}
+
+.portada-ciudad__cuerpo {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-texto-suave);
+}
+
+.portada-ciudad__nota {
+  max-width: 42ch;
+  margin-block-start: 2rem;
+  padding-block-start: 1.2rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.22);
+}
+
+.portada-ciudad__nota p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--verde-bosque);
+}
+
+.portada-ciudad__figura {
+  position: relative;
+  margin: 0;
+}
+
+.portada-ciudad__foto {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 120px 6px 6px 6px;
+  background-color: var(--marfil);
+  box-shadow: var(--sombra-suave);
+}
+
+.portada-ciudad__foto img {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portada-ciudad__sello {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 1.25rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--radio-redondo);
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.portada-ciudad__figura figcaption {
+  margin-block-start: 1rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--terracota);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+.portada-ciudad__figcaption-titulo {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--verde-bosque);
+}
+
+/* 02 — El problema tiene varias dimensiones ----------------------------- */
+.portada-dimensiones {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--marfil);
+}
+
+.portada-dimensiones__cabecera {
+  max-width: 64ch;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+.portada-dimensiones__titulo,
+.portada-dimensiones__lede,
+.portada-dimension h3,
+.portada-dimension p,
+.portada-dimension__enlace {
+  overflow-wrap: anywhere;
+}
+
+.portada-dimensiones__titulo {
+  font-size: clamp(2.2rem, 4.2vw, 3.7rem);
+  color: var(--verde-bosque);
+}
+
+.portada-dimensiones__titulo em {
+  color: var(--terracota);
+  font-style: italic;
+}
+
+.portada-dimensiones__lede {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--color-texto-suave);
+}
+
+.portada-dimensiones__lista {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.portada-dimension {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1.6rem 1.6rem 1.8rem;
+  border-block-start: 4px solid var(--verde-salvia);
+  background-color: rgba(169, 185, 160, 0.16);
+}
+
+.portada-dimension--ambiental {
+  grid-column: span 5;
+}
+
+.portada-dimension--social {
+  grid-column: span 3;
+  margin-block-start: 4rem;
+  border-block-start-color: var(--terracota);
+  background-color: transparent;
+}
+
+.portada-dimension--urbano {
+  grid-column: span 4;
+  margin-block-start: 1.75rem;
+  border-block-start-color: var(--mostaza);
+  background-color: rgba(217, 164, 65, 0.12);
+}
+
+.portada-dimension__encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  margin-block-end: 2.5rem;
+  color: var(--verde-bosque);
+}
+
+.portada-dimension__numero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 0.9;
+  color: var(--verde-bosque);
+  opacity: 0.35;
+}
+
+.portada-dimension h3 {
+  margin-block-end: 0.6rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  color: var(--verde-bosque);
+}
+
+.portada-dimension p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+.portada-dimension__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  margin-block-start: auto;
+  padding-block-start: 1.5rem;
+  border-block-end: 2px solid currentColor;
+  color: var(--verde-bosque);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.portada-dimension__enlace:hover {
+  color: var(--terracota);
+}
+
+/* 03 — Del conocimiento a la acción ------------------------------------ */
+.portada-acciones {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+}
+
+.portada-acciones__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.portada-acciones__intro,
+.portada-acciones__lista {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.portada-acciones__titulo,
+.portada-acciones__lede,
+.portada-accion__numero,
+.portada-accion__titulo,
+.portada-accion__texto {
+  overflow-wrap: anywhere;
+}
+
+.portada-acciones__titulo {
+  max-width: 16ch;
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+  color: var(--marfil);
+}
+
+.portada-acciones__titulo em {
+  color: var(--mostaza);
+  font-style: italic;
+}
+
+.portada-acciones__lede {
+  max-width: 44ch;
+  margin: 1.5rem 0 0;
+  color: rgba(247, 244, 236, 0.78);
+}
+
+.portada-acciones__foto {
+  width: 100%;
+  max-width: 26rem;
+  min-width: 0;
+  margin: 2.5rem 0 0;
+}
+
+.portada-acciones__foto img {
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border: 1px solid rgba(247, 244, 236, 0.35);
+  border-radius: 90px 6px 6px 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.portada-acciones__foto figcaption {
+  margin-block-start: 0.75rem;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: rgba(247, 244, 236, 0.68);
+  overflow-wrap: anywhere;
+}
+
+.portada-acciones__lista {
+  border-block-start: 1px solid rgba(247, 244, 236, 0.3);
+}
+
+.portada-accion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem 1.25rem;
+  align-items: start;
+  padding-block: 1.6rem;
+  border-block-end: 1px solid rgba(247, 244, 236, 0.3);
+  color: var(--marfil);
+  text-decoration: none;
+  transition: background-color 0.25s ease, padding-inline 0.25s ease;
+}
+
+.portada-accion:hover {
+  padding-inline: 0.75rem;
+  background-color: rgba(247, 244, 236, 0.06);
+}
+
+.portada-accion__icono {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+}
+
+.portada-accion--encuentra .portada-accion__icono {
+  background-color: var(--terracota);
+}
+
+.portada-accion--propuesta .portada-accion__icono {
+  background-color: var(--verde-salvia);
+}
+
+.portada-accion__contenido {
+  min-width: 0;
+}
+
+.portada-accion__numero {
+  display: block;
+  margin-block-end: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 236, 0.6);
+}
+
+.portada-accion__titulo {
+  display: block;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--marfil);
+}
+
+.portada-accion__texto {
+  display: block;
+  max-width: 48ch;
+  font-size: 0.9rem;
+  color: rgba(247, 244, 236, 0.75);
+}
+
+.portada-accion__flecha {
+  margin-block-start: 0.6rem;
+  color: var(--mostaza);
+}
+
+/* Tablet ---------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .portada-ciudad__grid,
+  .portada-acciones__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portada-ciudad__titulo,
+  .portada-acciones__titulo {
+    max-width: 22ch;
+  }
+
+  .portada-ciudad__foto img {
+    aspect-ratio: 16 / 10;
+  }
+
+  .portada-dimensiones__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portada-dimension--ambiental {
+    grid-column: span 2;
+  }
+
+  .portada-dimension--social,
+  .portada-dimension--urbano {
+    grid-column: span 1;
+    margin-block-start: 0;
+  }
+
+  .portada-acciones__foto {
+    max-width: 24rem;
+  }
+}
+
+/* Móvil ----------------------------------------------------------------- */
+@media (max-width: 620px) {
+  .portada-dimensiones__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portada-dimension--ambiental,
+  .portada-dimension--social,
+  .portada-dimension--urbano {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .portada-etiqueta {
+    margin-block-end: 1.2rem;
+    font-size: 0.65rem;
+  }
+
+  .portada-ciudad__foto {
+    border-radius: 80px 6px 6px 6px;
+  }
+
+  .portada-ciudad__foto img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .portada-ciudad__sello {
+    inset-block-start: 0.85rem;
+    inset-inline-start: 0.85rem;
+    font-size: 0.58rem;
+  }
+
+  .portada-dimension {
+    padding: 1.35rem 1.25rem 1.5rem;
+  }
+
+  .portada-dimension__encabezado {
+    margin-block-end: 1.75rem;
+  }
+
+  .portada-accion {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .portada-accion__flecha {
+    display: none;
+  }
+
+  .portada-accion__icono {
+    width: 42px;
+    height: 42px;
+  }
+
+  .portada-acciones__foto img {
+    border-radius: 60px 6px 6px 6px;
+  }
+}

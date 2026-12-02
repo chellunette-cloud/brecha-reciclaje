@@ -1,0 +1,413 @@
+/* Contexto — composición editorial de tres momentos */
+
+.contexto {
+  background-color: var(--beige-arena);
+}
+
+.contexto__cabecera {
+  max-width: 68ch;
+  margin-block-end: clamp(2.5rem, 5vw, 4rem);
+}
+
+.contexto__etiqueta {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracota);
+}
+
+.contexto__titulo,
+.contexto__lede,
+.contexto__momento h3,
+.contexto__momento p,
+.contexto__recicladores h3,
+.contexto__recicladores p,
+.contexto__practica h3,
+.contexto__practica p,
+.contexto__figura figcaption {
+  overflow-wrap: anywhere;
+}
+
+.contexto__titulo {
+  font-size: clamp(2.1rem, 4.2vw, 3.7rem);
+  color: var(--verde-bosque);
+}
+
+.contexto__titulo em {
+  color: var(--mostaza);
+  font-style: italic;
+}
+
+.contexto__lede {
+  margin: 1.3rem 0 0;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.75;
+  color: var(--color-texto-suave);
+}
+
+.contexto__momentos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contexto__momento {
+  --momento-color: var(--verde-salvia);
+  --momento-tinto: rgba(169, 185, 160, 0.2);
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  padding: 1.8rem 1.6rem 1.6rem;
+  border-radius: var(--radio-suave);
+  background-color: var(--marfil);
+  background-image: linear-gradient(180deg, var(--momento-tinto), transparent 130px);
+  border-block-start: 4px solid var(--momento-color);
+}
+
+.contexto__momento--generar {
+  --momento-color: var(--terracota);
+  --momento-tinto: rgba(217, 130, 104, 0.14);
+}
+
+.contexto__momento--aprovechar {
+  --momento-color: var(--verde-salvia);
+  --momento-tinto: rgba(169, 185, 160, 0.22);
+}
+
+.contexto__momento--disponer {
+  --momento-color: var(--mostaza);
+  --momento-tinto: rgba(217, 164, 65, 0.18);
+}
+
+.contexto__icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-block-end: 1.2rem;
+  border-radius: 50%;
+  background-color: var(--momento-tinto);
+  color: var(--verde-bosque);
+}
+
+.contexto__numero {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--verde-bosque);
+}
+
+.contexto__numero::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 3px;
+  border-radius: var(--radio-redondo);
+  background-color: var(--momento-color);
+}
+
+.contexto__momento h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--verde-bosque);
+}
+
+.contexto__momento p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--color-texto-suave);
+}
+
+.contexto__momento strong {
+  color: var(--verde-bosque);
+}
+
+.contexto__fuente-corta {
+  margin: 1rem 0 0 !important;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.14);
+  font-size: 0.72rem !important;
+  font-style: italic;
+}
+
+.contexto__retrato > *,
+.contexto__practica > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.contexto__retrato {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-block: clamp(3rem, 6vw, 5rem);
+}
+
+.contexto__figura {
+  margin: 0;
+}
+
+.contexto__figura img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 120px 6px 6px 6px;
+  box-shadow: var(--sombra-suave);
+}
+
+.contexto__figura figcaption {
+  margin-block-start: 0.8rem;
+  font-size: 0.72rem;
+  color: var(--color-texto-suave);
+}
+
+.contexto__recicladores h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  color: var(--verde-bosque);
+}
+
+.contexto__recicladores p {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--color-texto-suave);
+}
+
+.contexto__recicladores strong {
+  color: var(--verde-bosque);
+}
+
+.contexto__cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-block: 1.5rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid rgba(35, 72, 60, 0.18);
+}
+
+.contexto__cifra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.contexto__cifra::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: var(--radio-redondo);
+  background-color: var(--terracota);
+}
+
+.contexto__cifra:nth-child(2)::before {
+  background-color: var(--mostaza);
+}
+
+.contexto__cifra-valor {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--terracota);
+}
+
+.contexto__cifra:nth-child(2) .contexto__cifra-valor {
+  color: var(--verde-bosque);
+}
+
+.contexto__cifra-texto {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--verde-bosque);
+  overflow-wrap: anywhere;
+}
+
+.contexto__practica {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  padding: clamp(1.6rem, 3vw, 2.5rem);
+  border-radius: var(--radio-suave);
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+}
+
+.contexto__practica .contexto__etiqueta {
+  color: var(--mostaza);
+}
+
+.contexto__practica h3 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  color: var(--marfil);
+}
+
+.contexto__practica p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--beige-arena);
+}
+
+.contexto__practica-nota {
+  margin: 0 !important;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--terracota);
+  font-size: 0.78rem !important;
+}
+
+.contexto__bolsas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-block-start: 1.5rem;
+}
+
+.contexto__bolsa {
+  min-width: 0;
+  padding: 1.1rem 1rem 1rem;
+  border-radius: var(--radio-suave);
+}
+
+.contexto__bolsa--blanca {
+  background-color: var(--marfil);
+  border: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.contexto__bolsa--negra {
+  background-color: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(247, 244, 236, 0.22);
+}
+
+.contexto__bolsa-icono {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 46px;
+  margin-block-end: 0.9rem;
+  border-radius: 5px 5px 12px 12px;
+  background-color: var(--verde-salvia);
+  color: var(--verde-bosque);
+}
+
+.contexto__bolsa-icono::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 18px;
+  height: 12px;
+  border: 3px solid currentColor;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  transform: translateX(-50%);
+}
+
+.contexto__bolsa--negra .contexto__bolsa-icono {
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+}
+
+.contexto__bolsa-titulo,
+.contexto__bolsa-texto {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contexto__bolsa-titulo {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.contexto__bolsa-texto {
+  margin-block-start: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.contexto__bolsa--blanca .contexto__bolsa-titulo,
+.contexto__bolsa--blanca .contexto__bolsa-texto {
+  color: var(--verde-bosque);
+}
+
+.contexto__bolsa--negra .contexto__bolsa-titulo,
+.contexto__bolsa--negra .contexto__bolsa-texto {
+  color: var(--beige-arena);
+}
+
+.contexto__fuentes {
+  margin-block-start: clamp(3rem, 5vw, 4rem);
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.25);
+}
+
+.contexto__fuentes ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contexto__fuentes li {
+  font-size: 0.78rem;
+  color: var(--color-texto-suave);
+}
+
+.contexto__fuentes a {
+  color: var(--verde-bosque);
+  text-decoration-color: var(--mostaza);
+  text-underline-offset: 3px;
+}
+
+.contexto__fuentes a:hover {
+  color: var(--terracota);
+}
+
+@media (max-width: 920px) {
+  .contexto__momentos {
+    grid-template-columns: 1fr;
+  }
+
+  .contexto__retrato,
+  .contexto__practica {
+    grid-template-columns: 1fr;
+  }
+
+  .contexto__figura img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 560px) {
+  .contexto__figura img {
+    border-radius: 70px 6px 6px 6px;
+  }
+
+  .contexto__momento {
+    padding: 1.4rem 1.2rem;
+  }
+
+  .contexto__cifras {
+    gap: 1rem;
+  }
+
+  .contexto__bolsas {
+    grid-template-columns: 1fr;
+  }
+}
