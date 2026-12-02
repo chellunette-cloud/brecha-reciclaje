@@ -1,0 +1,718 @@
+/* Consecuencias — sección editorial sobre los efectos de la brecha de reciclaje */
+
+.consec {
+  --consec-texto-oscuro: #17352b;
+  background-color: var(--marfil);
+  border-block-start: 4px solid var(--terracota);
+  overflow: hidden;
+}
+
+.consec__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  color: var(--verde-bosque);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.consec__etiqueta span {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--terracota);
+}
+
+.consec__etiqueta--clara {
+  color: var(--beige-arena);
+}
+
+.consec__etiqueta--clara span {
+  background-color: var(--mostaza);
+}
+
+.consec__titulo {
+  max-width: 19ch;
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.15rem, 5vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--verde-bosque);
+}
+
+.consec__titulo-seccion {
+  margin: 0 0 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.14;
+  color: var(--verde-bosque);
+}
+
+.consec a {
+  text-decoration-color: var(--terracota);
+  text-underline-offset: 3px;
+}
+
+/* ---------- A. Introducción ---------- */
+
+.consec__cabecera {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.6fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.consec__lede {
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+  line-height: 1.7;
+  color: var(--color-texto-suave);
+}
+
+.consec__entradilla {
+  max-width: 48ch;
+  margin-block-start: 1.5rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 3px solid var(--terracota);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--verde-bosque);
+}
+
+.consec__fuente-corta {
+  margin-block-start: 1.25rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+.consec__nota-editorial {
+  position: relative;
+  min-height: 300px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 1px solid rgba(35, 72, 60, 0.14);
+  border-radius: var(--radio-suave) 70px var(--radio-suave) var(--radio-suave);
+  background-color: var(--beige-arena);
+  box-shadow: var(--sombra-suave);
+}
+
+.consec__numero {
+  position: absolute;
+  inset-block-start: -1.25rem;
+  inset-inline-end: 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 10vw, 8rem);
+  line-height: 1;
+  color: rgba(35, 72, 60, 0.12);
+  pointer-events: none;
+}
+
+.consec__nota-titulo {
+  position: relative;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--verde-bosque);
+}
+
+.consec__nota-editorial p:not(.consec__nota-titulo) {
+  position: relative;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+}
+
+.consec__nota-pie {
+  position: relative;
+  margin-block-start: 1.2rem;
+  color: var(--verde-bosque);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- B. Consecuencias ambientales ---------- */
+
+.consec__ambientales {
+  margin-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 3rem);
+  border-block: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.consec__apartado-cabecera {
+  max-width: 62ch;
+}
+
+.consec__apartado-cabecera > p:last-child {
+  color: var(--color-texto-suave);
+}
+
+.consec__tarjetas {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.consec__tarjeta {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border: 1px solid rgba(35, 72, 60, 0.14);
+  border-radius: var(--radio-suave);
+  background-color: var(--marfil);
+}
+
+.consec__icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px 14px 14px 4px;
+  background-color: var(--verde-salvia);
+  color: var(--verde-bosque);
+}
+
+.consec__tarjeta h3 {
+  margin: 1.1rem 0 0.55rem;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  color: var(--verde-bosque);
+}
+
+.consec__tarjeta p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-texto-suave);
+}
+
+.consec__tarjeta--destacada {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--verde-bosque);
+  border-color: var(--verde-bosque);
+  color: var(--marfil);
+}
+
+.consec__tarjeta--destacada .consec__icono {
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+}
+
+.consec__tarjeta--destacada h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  color: var(--marfil);
+}
+
+.consec__tarjeta--destacada p {
+  color: var(--beige-arena);
+}
+
+.consec__tarjeta:nth-child(2) {
+  background-color: var(--mostaza);
+  border-color: var(--mostaza);
+}
+
+.consec__tarjeta:nth-child(2) .consec__icono {
+  background-color: var(--verde-bosque);
+  color: var(--mostaza);
+}
+
+.consec__tarjeta:nth-child(2) p {
+  color: var(--verde-bosque);
+}
+
+.consec__tarjeta:nth-child(3),
+.consec__tarjeta:nth-child(4) {
+  background-color: var(--beige-arena);
+}
+
+.consec__tarjeta:nth-child(4) {
+  grid-column: span 2;
+}
+
+.consec__tarjeta:nth-child(4) .consec__icono {
+  background-color: var(--terracota);
+}
+
+.consec__tarjeta:nth-child(5) {
+  grid-column: 1 / -1;
+  background-color: rgba(169, 185, 160, 0.28);
+}
+
+.consec__nota-fuente {
+  max-width: 80ch;
+  margin: 1.5rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--color-texto-suave);
+}
+
+/* ---------- C. Consecuencias sociales ---------- */
+
+.consec__sociales {
+  margin-block: clamp(3.5rem, 7vw, 6rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  border-radius: var(--radio-suave) 0 var(--radio-suave) 0;
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  box-shadow: var(--sombra-suave);
+}
+
+.consec__sociales .consec__titulo-seccion {
+  color: var(--marfil);
+}
+
+.consec__sociales-intro > p:not(.consec__etiqueta):not(.consec__fuente-corta) {
+  color: var(--beige-arena);
+}
+
+.consec__fuente-corta--clara {
+  color: var(--beige-arena);
+}
+
+.consec__sociales a {
+  text-decoration-color: var(--mostaza);
+}
+
+.consec__sociales-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 244, 236, 0.22);
+  border-radius: var(--radio-suave);
+  background-color: rgba(247, 244, 236, 0.22);
+}
+
+.consec__social-item {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.5vw, 1.6rem);
+  background-color: var(--verde-bosque);
+}
+
+.consec__social-num {
+  flex: none;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--mostaza);
+}
+
+.consec__social-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  color: var(--marfil);
+}
+
+.consec__social-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--beige-arena);
+}
+
+/* ---------- D. Cadena de consecuencias ---------- */
+
+.consec__cadena {
+  margin-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.consec__cadena-cabecera {
+  max-width: 62ch;
+}
+
+.consec__cadena-cabecera > p:last-child {
+  color: var(--color-texto-suave);
+}
+
+.consec__diagrama {
+  margin: 2rem 0 0;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: var(--radio-suave);
+  background-color: var(--beige-arena);
+  box-shadow: var(--sombra-suave);
+}
+
+.consec__cadena-nodos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.6rem;
+}
+
+.consec__nodo {
+  position: relative;
+  min-width: 0;
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border: 1px solid rgba(35, 72, 60, 0.16);
+  border-radius: 14px;
+  background-color: var(--marfil);
+}
+
+.consec__nodo:not(:last-child)::after {
+  content: '→';
+  position: absolute;
+  inset-inline-end: -1.35rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  color: var(--terracota);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.consec__nodo-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--mostaza);
+  color: var(--verde-bosque);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.consec__nodo strong {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--verde-bosque);
+}
+
+.consec__nodo > span:last-child {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-texto-suave);
+}
+
+.consec__nodo--final {
+  background-color: var(--terracota);
+  border-color: var(--terracota);
+}
+
+.consec__nodo--final strong,
+.consec__nodo--final > span:last-child {
+  color: var(--consec-texto-oscuro);
+}
+
+.consec__nodo--final .consec__nodo-num {
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+}
+
+.consec__diagrama figcaption {
+  margin-block-start: 1rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-texto-suave);
+}
+
+.consec__aclaracion {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  max-width: 80ch;
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-texto-suave);
+}
+
+.consec__aclaracion svg {
+  flex: none;
+  margin-block-start: 0.2rem;
+  color: var(--terracota);
+}
+
+/* ---------- E. ¿Qué podemos cambiar? ---------- */
+
+.consec__cambiar {
+  margin-block-start: clamp(3.5rem, 7vw, 6rem);
+}
+
+.consec__cambiar-cabecera {
+  max-width: 60ch;
+}
+
+.consec__acciones {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.consec__accion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1.35rem 1rem;
+  border-block-end: 1px solid rgba(35, 72, 60, 0.2);
+  transition: background-color 0.25s ease;
+}
+
+.consec__accion:nth-child(even) {
+  background-color: var(--beige-arena);
+}
+
+.consec__accion:hover {
+  background-color: rgba(169, 185, 160, 0.3);
+}
+
+.consec__accion-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background-color: var(--verde-salvia);
+  color: var(--verde-bosque);
+}
+
+.consec__accion:nth-child(3n + 1) .consec__accion-icono {
+  background-color: var(--mostaza);
+}
+
+.consec__accion:nth-child(3n + 2) .consec__accion-icono {
+  background-color: var(--terracota);
+}
+
+.consec__accion-paso {
+  display: block;
+  color: var(--verde-bosque);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.consec__accion h3 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.08rem;
+  color: var(--verde-bosque);
+}
+
+.consec__accion p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-texto-suave);
+}
+
+.consec__cta {
+  margin-block-start: 2.5rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: center;
+  border-radius: var(--radio-suave) 90px var(--radio-suave) var(--radio-suave);
+  background-color: var(--mostaza);
+}
+
+.consec__cta p {
+  max-width: 55ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: var(--verde-bosque);
+}
+
+.consec__enlace {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: var(--radio-redondo);
+  background-color: var(--verde-bosque);
+  color: var(--marfil);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.consec__enlace:hover {
+  background-color: var(--terracota);
+  color: var(--consec-texto-oscuro);
+  transform: translateY(-2px);
+}
+
+.consec__enlace:focus-visible {
+  outline-color: var(--verde-bosque);
+  outline-offset: 4px;
+}
+
+/* ---------- Fuentes ---------- */
+
+.consec__fuentes {
+  margin-block-start: clamp(2.5rem, 5vw, 4rem);
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid rgba(35, 72, 60, 0.2);
+}
+
+.consec__fuentes ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.consec__fuentes li {
+  color: var(--color-texto-suave);
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.consec__fuentes svg {
+  vertical-align: -2px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+  .consec__tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .consec__tarjeta--destacada {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+  }
+
+  .consec__tarjeta:nth-child(4),
+  .consec__tarjeta:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .consec__sociales {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .consec__cadena-nodos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .consec__nodo:not(:last-child)::after {
+    content: '↓';
+    inset-inline-end: auto;
+    inset-block-start: auto;
+    inset-block-end: -1.4rem;
+    inset-inline-start: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 860px) {
+  .consec__cabecera {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .consec__nota-editorial {
+    min-height: 0;
+  }
+
+  .consec__cta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .consec__enlace {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .consec__tarjetas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .consec__tarjeta:nth-child(n),
+  .consec__tarjeta--destacada {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .consec__sociales-lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .consec__accion {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .consec__titulo {
+    font-size: 2rem;
+  }
+
+  .consec__nota-editorial {
+    border-radius: var(--radio-suave) 48px var(--radio-suave) var(--radio-suave);
+  }
+
+  .consec__nodo {
+    padding: 1rem 0.85rem;
+  }
+
+  .consec__enlace {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consec__enlace,
+  .consec__accion {
+    transition: none;
+  }
+
+  .consec__enlace:hover {
+    transform: none;
+  }
+}
